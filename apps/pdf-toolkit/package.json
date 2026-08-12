@@ -1,0 +1,8 @@
+{
+  "name": "@mobile-utility-platform/pdf-toolkit",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}
