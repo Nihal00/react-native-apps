@@ -3,4 +3,4 @@
  * size/type helpers, etc.). Anything app-specific belongs in that app's `src/utils`, not
  * here. See Root-PRD.md §30.
  */
-export {};
+export * from './fileHelpers';

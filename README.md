@@ -4,7 +4,7 @@ Monorepo for a portfolio of independent, ad-monetized React Native utility apps 
 
 ## Status
 
-PDF Toolkit has a working native Android/iOS project with its Milestone 1 foundation (theme, navigation, a first batch of shared `packages/ui` components, environment config) in place — see [apps/pdf-toolkit/README.md](apps/pdf-toolkit/README.md). The rest of `packages/*` (ads, analytics, storage, networking, permissions) are still interface stubs; per the PRD's build order (§65–66), those get filled in alongside PDF Toolkit's next milestones (file infrastructure, then the PDF tools themselves) rather than all upfront.
+PDF Toolkit has a working native Android/iOS project through Milestone 2 — Project Foundation (theme, navigation, shared `packages/ui` components, environment config) and File Infrastructure (file picker, app-scoped storage, temp-file cleanup, sharing, permissions — `packages/storage`, `packages/permissions`) are both done. See [apps/pdf-toolkit/README.md](apps/pdf-toolkit/README.md). `packages/ads`, `packages/analytics`, and `packages/networking` are still interface stubs; per the PRD's build order (§65–66), those fill in alongside PDF Toolkit's next milestones (the PDF tools themselves, then monetization/analytics) rather than all upfront.
 
 ## Layout
 
@@ -21,6 +21,7 @@ docs/           cross-app architecture and process docs
 ```
 npm install
 npm run typecheck
+npm test
 ```
 
 See [apps/pdf-toolkit/README.md](apps/pdf-toolkit/README.md) for how to run that app specifically (`npm run android`/`ios`/`start` from within `apps/pdf-toolkit`).

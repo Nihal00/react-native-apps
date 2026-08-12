@@ -1626,14 +1626,16 @@ Test:
 
 ---
 
-## Milestone 2 — File Infrastructure
+## Milestone 2 — File Infrastructure ✅ Completed 2026-08-12
 
-* [ ] File picker
-* [ ] File storage
-* [ ] Temporary file management
-* [ ] File metadata
-* [ ] Sharing
-* [ ] Permissions
+* [x] File picker — `packages/ui` (`pickPdfDocuments`/`pickSinglePdfDocument` via `@react-native-documents/picker` SAF, `pickImages` via `react-native-image-picker`), wrapped app-side in `src/services/filePicker`
+* [x] File storage — `packages/storage` (`createFileSystem`, app-scoped documents/temp/output dirs via `@dr.pogodin/react-native-fs`), instantiated in `src/services/storage`
+* [x] Temporary file management — `cleanTemporaryDirectory()` wired into `SplashScreen` startup (§52); temp dir cleared before Home is reached
+* [x] File metadata — `createFileMetadataStore` (generic CRUD over `FileMetadata` records, persisted via the key-value store) — persistence layer ready for Milestone 8's History UI
+* [x] Sharing — `shareFile()` wrapping `react-native-share`, cancellation normalized to `{ shared: false }` rather than thrown
+* [x] Permissions — `packages/permissions` (`checkPermission`/`requestPermission`, Android 13+ `READ_MEDIA_IMAGES` vs. legacy `READ_EXTERNAL_STORAGE`), requested contextually via `ensureMediaLibraryAccess()` — not at launch
+
+Also added: `packages/storage`'s `AsyncStorage`-backed + in-memory `KeyValueStore`, predictable output file naming (`generateOutputFileName`, PRD §26/§18), and unit tests for all pure logic (`packages/utilities`, `packages/storage`) — `npm run test`/`npm run typecheck` clean across every workspace.
 
 ---
 

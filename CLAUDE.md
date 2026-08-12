@@ -4,18 +4,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository status
 
-`apps/pdf-toolkit` has completed PRD.md Milestone 1 (Project Foundation): a real native Android/iOS project (generated via the React Native community CLI, `com.mobileutility.pdftoolkit`), TypeScript, the `src/` folder architecture, theme (light/dark/system), a navigation shell, a first batch of shared components in `packages/ui` (Button, Card, LoadingIndicator, EmptyState, ErrorState), and per-environment config (`.env.development`/`.env.staging`/`.env.production`). The PDF tools themselves are not built yet — Home links each tool tile to a `ComingSoon` placeholder pending Milestones 3-8 (file infrastructure, then each tool). `packages/ads`, `packages/analytics`, `packages/storage`, `packages/networking`, and `packages/permissions` are still interface/TODO stubs — those fill in alongside PDF Toolkit's own Milestones 2, 9, 10 rather than upfront. Follow the architecture below rather than inventing a different structure, and check `apps/<app-name>/PRD.md` before starting feature work on an app (per Root-PRD.md §61).
+`apps/pdf-toolkit` has completed PRD.md Milestones 1-2. **Milestone 1 (Project Foundation)**: a real native Android/iOS project (generated via the React Native community CLI, `com.mobileutility.pdftoolkit`), TypeScript, the `src/` folder architecture, theme (light/dark/system), a navigation shell, a first batch of shared components in `packages/ui` (Button, Card, LoadingIndicator, EmptyState, ErrorState), and per-environment config (`.env.development`/`.env.staging`/`.env.production`). **Milestone 2 (File Infrastructure)**: file/image picking (`packages/ui`, backed by `@react-native-documents/picker` + `react-native-image-picker`), app-scoped file storage with temp-file cleanup wired into Splash startup, file metadata persistence, sharing, and contextual permission requests — all in `packages/storage` + `packages/permissions`, consumed via `src/services/{storage,permissions,filePicker}`. The PDF tools themselves are not built yet — Home links each tool tile to a `ComingSoon` placeholder pending Milestones 3-8. `packages/ads`, `packages/analytics`, and `packages/networking` are still interface/TODO stubs — those fill in alongside PDF Toolkit's own Milestones 9-10 rather than upfront. Follow the architecture below rather than inventing a different structure, and check `apps/<app-name>/PRD.md` before starting feature work on an app (per Root-PRD.md §61).
 
 ### Commands
 
 ```
 npm install                 # from repo root — installs and links all workspaces
 npm run typecheck           # runs `tsc --noEmit` in every workspace that defines it
+npm test                    # runs `jest` in every workspace that defines it (pdf-toolkit, storage, utilities)
 ```
 
-From `apps/pdf-toolkit` specifically: `npm run android`/`ios` (requires an emulator/device — Android needs `ANDROID_HOME` set, iOS needs macOS/Xcode), `npm start` (Metro), `npm test` (Jest), `npm run lint` (ESLint). `*:staging`/`*:production` script variants bundle against the corresponding `.env.*` file — see `apps/pdf-toolkit/README.md`.
+From `apps/pdf-toolkit` specifically: `npm run android`/`ios` (requires an emulator/device — Android needs `ANDROID_HOME` set, iOS needs macOS/Xcode), `npm start` (Metro), `npm run lint` (ESLint). `*:staging`/`*:production` script variants bundle against the corresponding `.env.*` file — see `apps/pdf-toolkit/README.md`. Native-module packages (document/image pickers, RNFS, share, permissions) need Jest manual mocks under `apps/pdf-toolkit/__mocks__/` since no real native binary is linked in the test process — add a new mock there for any future native dependency, following the existing ones as a template.
 
-Every other `apps/*`/`packages/*` workspace still has no lint config, test runner, or native build — those get added as each gains real implementation.
+Every other `apps/*`/`packages/*` workspace still has no lint config or native build — those get added as each gains real implementation.
 
 ## What this ecosystem is
 

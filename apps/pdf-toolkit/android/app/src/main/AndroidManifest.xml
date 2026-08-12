@@ -2,6 +2,16 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Image picking (PRD.md §13, §29). PDF picking uses the Storage Access Framework via
+         @react-native-documents/picker and needs no permission at all. Android 13+ (API 33)
+         split media access by type; READ_EXTERNAL_STORAGE is the pre-33 fallback. Neither is
+         requested at install time — packages/permissions requests it contextually, only when
+         the user opens the image picker (§29). -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
     <application
       android:name=".MainApplication"
       android:label="@string/app_name"

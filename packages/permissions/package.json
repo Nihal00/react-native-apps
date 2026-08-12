@@ -6,5 +6,14 @@
   "types": "src/index.ts",
   "scripts": {
     "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react-native": ">=0.73.0"
+  },
+  "dependencies": {
+    "react-native-permissions": "^5.6.1"
+  },
+  "devDependencies": {
+    "react-native": "0.87.0"
   }
 }

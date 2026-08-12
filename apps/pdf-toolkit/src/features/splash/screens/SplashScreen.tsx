@@ -3,20 +3,43 @@ import { StyleSheet, Text, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTheme } from '../../../theme';
 import { useTranslation } from '../../../utils/i18n';
+import { fileSystem } from '../../../services/storage';
 import type { RootStackParamList } from '../../../app/navigation/types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Splash'>;
 
-// MVP Screens §60 item 1 — Splash / Initialization. Kept intentionally brief: this is where
-// later milestones will run startup work (temp-file cleanup §52, crash reporting init,
-// LevelPlay init) before handing off to Home — not a multi-page onboarding sequence (§32).
+const MINIMUM_SPLASH_DURATION_MS = 500;
+
+// MVP Screens §60 item 1 — Splash / Initialization. Runs startup housekeeping — temporary
+// file cleanup (§52) — before handing off to Home. Crash reporting/LevelPlay init join this
+// sequence in Milestones 9-10; still not a multi-page onboarding sequence (§32).
 export function SplashScreen({ navigation }: Props) {
   const { colors, spacing, typography } = useTheme();
   const { t } = useTranslation();
 
   useEffect(() => {
-    const timer = setTimeout(() => navigation.replace('Home'), 500);
-    return () => clearTimeout(timer);
+    let cancelled = false;
+
+    async function runStartup() {
+      const minimumDelay = new Promise<void>(resolve => setTimeout(resolve, MINIMUM_SPLASH_DURATION_MS));
+
+      try {
+        await fileSystem.ensureDirectories();
+        await fileSystem.cleanTemporaryDirectory();
+      } catch {
+        // Startup housekeeping must never block the user from reaching Home (§36).
+      }
+
+      await minimumDelay;
+      if (!cancelled) {
+        navigation.replace('Home');
+      }
+    }
+
+    runStartup();
+    return () => {
+      cancelled = true;
+    };
   }, [navigation]);
 
   return (

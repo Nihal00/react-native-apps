@@ -30,5 +30,8 @@
   },
   "comingSoon": {
     "message": "This tool is coming soon."
+  },
+  "filePicker": {
+    "mediaPermissionDenied": "Photo access is needed to select images. You can enable it in system settings."
   }
 }
