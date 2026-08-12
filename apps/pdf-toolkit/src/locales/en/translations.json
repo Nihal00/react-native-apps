@@ -1,0 +1,34 @@
+{
+  "common": {
+    "appName": "PDF Toolkit",
+    "tagline": "Simple PDF Tools",
+    "settings": "Settings",
+    "history": "History"
+  },
+  "home": {
+    "tools": {
+      "imageToPdf": "Images → PDF",
+      "mergePdf": "Merge PDF",
+      "splitPdf": "Split PDF",
+      "compressPdf": "Compress PDF",
+      "pdfToImage": "PDF → Image",
+      "rotatePdf": "Rotate PDF"
+    }
+  },
+  "history": {
+    "emptyTitle": "No recent documents",
+    "emptyDescription": "Your processed PDFs will appear here.",
+    "createPdf": "Create PDF"
+  },
+  "settings": {
+    "appearance": "APPEARANCE",
+    "about": "ABOUT",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "version": "Version {{version}} ({{environment}})"
+  },
+  "comingSoon": {
+    "message": "This tool is coming soon."
+  }
+}

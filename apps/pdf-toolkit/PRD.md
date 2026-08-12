@@ -1614,15 +1614,15 @@ Test:
 
 # 70. Development Milestones
 
-## Milestone 1 — Project Foundation
+## Milestone 1 — Project Foundation ✅ Completed 2026-08-12
 
-* [ ] React Native project
-* [ ] TypeScript
-* [ ] Folder architecture
-* [ ] Navigation
-* [ ] Theme
-* [ ] Shared components
-* [ ] Environment configuration
+* [x] React Native project — native `android/`/`ios/` generated via the RN community CLI (RN 0.87, `com.mobileutility.pdftoolkit`)
+* [x] TypeScript — strict, extends the monorepo base config, `npm run typecheck` clean
+* [x] Folder architecture — `src/app`, `components`, `features/<name>`, `theme`, `utils`, `types` per Root-PRD.md §6
+* [x] Navigation — `RootNavigator` (Splash → Home → History/Settings, `ComingSoon` placeholder per tool)
+* [x] Theme — `src/theme/` (colors/typography/spacing/radius/shadows) + `ThemeProvider`/`useTheme()`, light/dark/system
+* [x] Shared components — first batch in `packages/ui` (Button, Card, LoadingIndicator, EmptyState, ErrorState)
+* [x] Environment configuration — `.env.development`/`.env.staging`/`.env.production` via `react-native-dotenv` → `appConfig.ts`
 
 ---
 

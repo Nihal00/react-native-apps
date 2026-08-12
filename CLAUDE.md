@@ -4,16 +4,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository status
 
-The npm-workspaces monorepo skeleton exists (folders, `package.json`/`tsconfig.json` manifests, and TODO-stubbed shared-package interfaces) but **no real app code has been written yet** — `apps/pdf-toolkit` has TypeScript source folders and no native Android/iOS project, and every `packages/*` package exports only interfaces/placeholders. Nothing has been `npm install`ed. Follow the architecture below rather than inventing a different structure, and check `apps/<app-name>/PRD.md` before starting feature work on an app (per Root-PRD.md §61).
+`apps/pdf-toolkit` has completed PRD.md Milestone 1 (Project Foundation): a real native Android/iOS project (generated via the React Native community CLI, `com.mobileutility.pdftoolkit`), TypeScript, the `src/` folder architecture, theme (light/dark/system), a navigation shell, a first batch of shared components in `packages/ui` (Button, Card, LoadingIndicator, EmptyState, ErrorState), and per-environment config (`.env.development`/`.env.staging`/`.env.production`). The PDF tools themselves are not built yet — Home links each tool tile to a `ComingSoon` placeholder pending Milestones 3-8 (file infrastructure, then each tool). `packages/ads`, `packages/analytics`, `packages/storage`, `packages/networking`, and `packages/permissions` are still interface/TODO stubs — those fill in alongside PDF Toolkit's own Milestones 2, 9, 10 rather than upfront. Follow the architecture below rather than inventing a different structure, and check `apps/<app-name>/PRD.md` before starting feature work on an app (per Root-PRD.md §61).
 
 ### Commands
 
 ```
-npm install          # from repo root — installs and links all workspaces
-npm run typecheck     # runs `tsc --noEmit` in every workspace that defines it
+npm install                 # from repo root — installs and links all workspaces
+npm run typecheck           # runs `tsc --noEmit` in every workspace that defines it
 ```
 
-There is no lint config, test runner, or native build yet — those get added alongside the shared foundation (Root-PRD.md §45, §65) and the PDF Toolkit's native RN project (see `apps/pdf-toolkit/README.md`) respectively. Don't assume `npm run android`/`ios`/`test` work until they've actually been set up.
+From `apps/pdf-toolkit` specifically: `npm run android`/`ios` (requires an emulator/device — Android needs `ANDROID_HOME` set, iOS needs macOS/Xcode), `npm start` (Metro), `npm test` (Jest), `npm run lint` (ESLint). `*:staging`/`*:production` script variants bundle against the corresponding `.env.*` file — see `apps/pdf-toolkit/README.md`.
+
+Every other `apps/*`/`packages/*` workspace still has no lint config, test runner, or native build — those get added as each gains real implementation.
 
 ## What this ecosystem is
 
