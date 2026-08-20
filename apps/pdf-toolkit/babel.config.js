@@ -4,7 +4,7 @@
 const envFile = `.env.${process.env.APP_ENV || 'development'}`;
 
 module.exports = {
-  presets: ['module:@react-native/babel-preset'],
+  presets: ['babel-preset-expo'],
   plugins: [
     [
       'module:react-native-dotenv',

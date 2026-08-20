@@ -1,4 +1,30 @@
 {
-  "name": "PdfToolkit",
-  "displayName": "PdfToolkit"
+  "expo": {
+    "name": "PdfToolkit",
+    "slug": "pdf-toolkit",
+    "scheme": "pdftoolkit",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.mobileutility.pdftoolkit",
+      "permissions": [
+        "READ_MEDIA_IMAGES"
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "com.mobileutility.pdftoolkit",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Used to select images so you can convert them into a PDF."
+      }
+    },
+    "plugins": [],
+    "extra": {
+      "eas": {
+        "projectId": "fa17c147-c447-41b3-94c4-f0ff29fc1fdb"
+      }
+    },
+    "owner": "nihal007"
+  }
 }

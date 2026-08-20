@@ -2,8 +2,10 @@
  * @format
  */
 
-import { AppRegistry } from 'react-native';
+import { registerRootComponent } from 'expo';
 import App from './App';
-import { name as appName } from './app.json';
 
-AppRegistry.registerComponent(appName, () => App);
+// registerRootComponent calls AppRegistry.registerComponent('main', () => App) under the hood,
+// matching the component name Expo's native template (MainActivity/AppDelegate) expects — see
+// CLAUDE.md's Expo/EAS migration note.
+registerRootComponent(App);
