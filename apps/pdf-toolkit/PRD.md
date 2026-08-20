@@ -1639,15 +1639,17 @@ Also added: `packages/storage`'s `AsyncStorage`-backed + in-memory `KeyValueStor
 
 ---
 
-## Milestone 3 — Image → PDF
+## Milestone 3 — Image → PDF ✅ Completed 2026-08-12
 
-* [ ] Image selection
-* [ ] Reordering
-* [ ] Preview
-* [ ] PDF generation
-* [ ] Settings
-* [ ] Save
-* [ ] Share
+* [x] Image selection — `features/imageToPdf/screens/ImageSelectionScreen.tsx`, via `pickImagesForConversion()` (gallery + contextual media permission, §29); unsupported formats rejected with a clear message (§13) by `partitionSupportedImages()`
+* [x] Reordering — move-up/move-down controls per row (`SelectedImageRow`, `reorderImages()`) rather than drag-and-drop, to avoid a new gesture/reanimated native dependency for this milestone
+* [x] Preview — tap a thumbnail for a full-screen modal preview; pinch-zoom deferred (§23 "zoom where technically practical") — no zoom library in the project yet
+* [x] PDF generation — `services/pdf/imageToPdf.ts` (`createPdfFromImages`), the `createFromImages()` slice of the PDF Service (§38/§40); pure-JS assembly via `pdf-lib`, per-image recompression via `@bam.tech/react-native-image-resizer` (also normalizes WebP → JPEG, since pdf-lib can't embed WebP directly)
+* [x] Settings — `features/imageToPdf/screens/PdfSettingsScreen.tsx`: Page Size (A4/Letter/Fit to Image), Orientation (Auto/Portrait/Landscape), Image Fit (Fit/Fill), Margin, Quality — layout math is pure and unit-tested in `services/pdf/layout.ts`
+* [x] Save — output written to the app's `outputDir` (§25) with a predictable name (`generateOutputFileName`, §26) and recorded via `fileMetadataStore` (ready for Milestone 8's History UI)
+* [x] Share — `features/imageToPdf/screens/SuccessScreen.tsx` via the existing `shareFile()`; "Open" deferred until Milestone 7's in-app PDF viewer exists — sharing already lets the user hand the file to any viewer
+
+Also added: real progress reporting during processing (§35 — no fabricated percentages, driven by actual per-image completion) via `ProcessingOverlay`; temp files for per-image recompression live in the app's own temp dir and are cleaned up whether processing succeeds or fails (§52). New native dependency (`@bam.tech/react-native-image-resizer`) requires a native rebuild (`npm install` + a fresh `npm run android`) before this milestone can be exercised on-device.
 
 ---
 

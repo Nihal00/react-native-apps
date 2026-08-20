@@ -6,8 +6,10 @@ import {
   mkdir as rnfsMkdir,
   moveFile as rnfsMoveFile,
   readDir as rnfsReadDir,
+  readFile as rnfsReadFile,
   stat as rnfsStat,
   unlink as rnfsUnlink,
+  writeFile as rnfsWriteFile,
 } from '@dr.pogodin/react-native-fs';
 
 /**
@@ -28,6 +30,11 @@ export interface FileSystemService {
   deleteFile(path: string): Promise<void>;
   fileExists(path: string): Promise<boolean>;
   getFileSize(path: string): Promise<number>;
+  /** Base64-encoded contents — the interchange format processing code (e.g. pdf-lib) expects,
+   *  since RN has no ArrayBuffer/Blob file I/O. */
+  readFile(path: string): Promise<string>;
+  /** Writes base64-encoded content, e.g. a generated PDF's bytes. */
+  writeFile(path: string, base64Data: string): Promise<void>;
   /** §52 — removes everything in tempDir; called at startup and after processing succeeds/fails. */
   cleanTemporaryDirectory(): Promise<void>;
 }
@@ -68,6 +75,8 @@ export function createFileSystem(namespace: string): FileSystemService {
     deleteFile: (path) => rnfsUnlink(path),
     fileExists: (path) => rnfsExists(path),
     getFileSize: async path => (await rnfsStat(path)).size,
+    readFile: (path) => rnfsReadFile(path, 'base64'),
+    writeFile: (path, base64Data) => rnfsWriteFile(path, base64Data, 'base64'),
     cleanTemporaryDirectory,
   };
 }

@@ -10,9 +10,10 @@ import type { RootStackParamList } from '../../../app/navigation/types';
 type Props = NativeStackScreenProps<RootStackParamList, 'Home'>;
 
 // PDF Toolkit PRD §9 MVP feature list + §10 Home Screen layout. Tool tiles route to
-// ComingSoon until each tool's own feature module lands (Milestones 3-8).
-const TOOLS: { key: string; titleKey: string }[] = [
-  { key: 'image-to-pdf', titleKey: 'home.tools.imageToPdf' },
+// ComingSoon until each tool's own feature module lands (Milestones 3-8) — Image → PDF is
+// live as of Milestone 3 and routes into its own flow instead.
+const TOOLS: { key: string; titleKey: string; route?: 'ImageToPdfSelect' }[] = [
+  { key: 'image-to-pdf', titleKey: 'home.tools.imageToPdf', route: 'ImageToPdfSelect' },
   { key: 'merge-pdf', titleKey: 'home.tools.mergePdf' },
   { key: 'split-pdf', titleKey: 'home.tools.splitPdf' },
   { key: 'compress-pdf', titleKey: 'home.tools.compressPdf' },
@@ -49,7 +50,11 @@ export function HomeScreen({ navigation }: Props) {
               key={tool.key}
               style={styles.tile}
               accessibilityRole="button"
-              onPress={() => navigation.navigate('ComingSoon', { title: t(tool.titleKey) })}>
+              onPress={() =>
+                tool.route
+                  ? navigation.navigate(tool.route)
+                  : navigation.navigate('ComingSoon', { title: t(tool.titleKey) })
+              }>
               <Card>
                 <Text style={[typography.titleMedium, { color: colors.textPrimary }]}>{t(tool.titleKey)}</Text>
               </Card>

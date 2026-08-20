@@ -5,7 +5,11 @@ import { HomeScreen } from '../../features/home/screens/HomeScreen';
 import { HistoryScreen } from '../../features/history/screens/HistoryScreen';
 import { SettingsScreen } from '../../features/settings/screens/SettingsScreen';
 import { ComingSoonScreen } from '../../components/common/ComingSoonScreen';
+import { ImageSelectionScreen } from '../../features/imageToPdf/screens/ImageSelectionScreen';
+import { PdfSettingsScreen } from '../../features/imageToPdf/screens/PdfSettingsScreen';
+import { ImageToPdfSuccessScreen } from '../../features/imageToPdf/screens/SuccessScreen';
 import { useTheme } from '../../theme';
+import { translate } from '../../utils/i18n';
 import type { RootStackParamList } from './types';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -41,6 +45,21 @@ export function RootNavigator() {
         name="ComingSoon"
         component={ComingSoonScreen}
         options={({ route }) => ({ title: route.params.title })}
+      />
+      <Stack.Screen
+        name="ImageToPdfSelect"
+        component={ImageSelectionScreen}
+        options={{ title: translate('imageToPdf.title') }}
+      />
+      <Stack.Screen
+        name="ImageToPdfSettings"
+        component={PdfSettingsScreen}
+        options={{ title: translate('imageToPdf.settingsTitle') }}
+      />
+      <Stack.Screen
+        name="ImageToPdfSuccess"
+        component={ImageToPdfSuccessScreen}
+        options={{ title: translate('imageToPdf.successTitle'), headerBackVisible: false }}
       />
     </Stack.Navigator>
   );

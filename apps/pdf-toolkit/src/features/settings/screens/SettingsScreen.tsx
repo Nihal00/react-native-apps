@@ -1,6 +1,6 @@
 import React from 'react';
-import { ScrollView, Text, View } from 'react-native';
-import { Button } from '@mobile-utility-platform/ui';
+import { ScrollView, Text } from 'react-native';
+import { OptionRow } from '@mobile-utility-platform/ui';
 import { useTheme, type ThemePreference } from '../../../theme';
 import { useTranslation } from '../../../utils/i18n';
 import { appConfig } from '../../../app/config/appConfig';
@@ -22,20 +22,12 @@ export function SettingsScreen() {
     <ScrollView
       style={{ backgroundColor: colors.background }}
       contentContainerStyle={{ padding: spacing.md }}>
-      <Text style={[typography.label, { color: colors.textSecondary, marginBottom: spacing.sm }]}>
-        {t('settings.appearance')}
-      </Text>
-      <View style={{ flexDirection: 'row', gap: spacing.sm, marginBottom: spacing.lg }}>
-        {THEME_OPTIONS.map(option => (
-          <Button
-            key={option.value}
-            label={t(option.labelKey)}
-            variant={preference === option.value ? 'primary' : 'outline'}
-            onPress={() => setPreference(option.value)}
-            accessibilityState={{ selected: preference === option.value }}
-          />
-        ))}
-      </View>
+      <OptionRow
+        label={t('settings.appearance')}
+        value={preference}
+        onChange={setPreference}
+        options={THEME_OPTIONS.map(option => ({ value: option.value, label: t(option.labelKey) }))}
+      />
 
       <Text style={[typography.label, { color: colors.textSecondary, marginBottom: spacing.sm }]}>
         {t('settings.about')}

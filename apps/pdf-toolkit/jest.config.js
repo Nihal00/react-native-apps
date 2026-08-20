@@ -9,6 +9,7 @@ const TRANSFORMABLE_PACKAGES = [
   '@react-native-documents',
   '@react-native-async-storage',
   '@dr\\.pogodin',
+  '@bam\\.tech',
   'react-native-.*',
 ].join('|');
 

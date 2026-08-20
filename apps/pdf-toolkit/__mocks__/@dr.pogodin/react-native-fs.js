@@ -8,4 +8,6 @@ module.exports = {
   exists: jest.fn(async () => false),
   stat: jest.fn(async () => ({ size: 0 })),
   readDir: jest.fn(async () => []),
+  readFile: jest.fn(async () => ''),
+  writeFile: jest.fn(async () => undefined),
 };
